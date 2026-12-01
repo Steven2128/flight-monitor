@@ -1,0 +1,98 @@
+name: 🏖️ Buscar vuelos a Barranquilla
+
+on:
+  schedule:
+    # cada 4 horas mientras haya fechas por delante (el script se detiene solo)
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+    inputs:
+      always_notify:
+        description: 'Mandar el listado completo aunque no haya novedades'
+        type: boolean
+        default: true
+
+env:
+  TZ: America/Bogota
+  DATE_FROM: '2026-12-12'
+  DATE_TO: '2026-12-18'
+  MAX_TOTAL: '160000'
+
+jobs:
+  scan:
+    timeout-minutes: 90
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard:
+          - { id: 1, origins: 'MDE,CLO,CTG,SMR,BGA' }
+          - { id: 2, origins: 'PEI,CUC,ADZ,MTR,EYP' }
+          - { id: 3, origins: 'AXM,NVA,PSO,VVC,LET' }
+          - { id: 4, origins: 'MZL,VUP,RCH,IBE,UIB' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: pip-
+      - id: cache-pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-1.50.0
+      - run: pip install -r requirements.txt
+      - if: steps.cache-pw.outputs.cache-hit != 'true'
+        run: |
+          playwright install chromium
+          sudo apt-get install -y libasound2t64 2>/dev/null || true
+          playwright install-deps chromium
+      - name: 🔍 Consultar tramos
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODE: scan
+          ORIGINS: ${{ matrix.shard.origins }}
+          LEGS_FILE: legs_${{ matrix.shard.id }}.json
+          WORKERS: 3
+        run: python buscar_barranquilla.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legs-${{ matrix.shard.id }}
+          path: legs_${{ matrix.shard.id }}.json
+          retention-days: 3
+
+  report:
+    needs: scan
+    if: always()
+    runs-on: ubuntu-22.04
+    concurrency: barranquilla-report
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          path: legs
+          pattern: legs-*
+      - name: 📲 Combinar y avisar por Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODE: report
+          LEGS_DIR: legs
+          ALWAYS_NOTIFY: ${{ inputs.always_notify && '1' || '0' }}
+        run: python buscar_barranquilla.py
+      - name: 💾 Guardar lo ya avisado
+        run: |
+          git config user.name "Flight Monitor Bot"
+          git config user.email "bot@github.com"
+          git add baq_prices.json || true
+          git diff --staged --quiet || git commit -m "chore: update Barranquilla prices [skip ci]"
+          git pull --rebase || true
+          git push || true

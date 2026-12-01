@@ -2,8 +2,8 @@ name: 🏔️ Buscar vuelos Bogotá → Medellín
 
 on:
   schedule:
-    # cada 4 horas mientras haya fechas por delante (el script se detiene solo)
-    - cron: '47 1-23/4 * * *'
+    # cada hora; el job 'gate' deja pasar solo 1 de cada 4 después de HOURLY_UNTIL
+    - cron: '47 * * * *'
   workflow_dispatch:
     inputs:
       always_notify:
@@ -11,14 +11,36 @@ on:
         type: boolean
         default: true
 
+concurrency:
+  group: buscar-medellin
+  cancel-in-progress: false
+
 env:
   TZ: America/Bogota
+  HOURLY_UNTIL: '2026-12-01'
   DATE_FROM: '2026-12-11'
   DATE_TO: '2026-12-18'
   MAX_TOTAL: '100000'
 
 jobs:
+  gate:
+    runs-on: ubuntu-22.04
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+    steps:
+      - id: g
+        # cada hora hasta HOURLY_UNTIL; después solo cada 4 horas
+        run: |
+          H=$((10#$(date +%H))); D=$(date +%F)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$D" \< "${HOURLY_UNTIL}" ] || [ "$D" = "${HOURLY_UNTIL}" ] || [ $((H % 4)) -eq 0 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Fuera de horario, se omite."
+          fi
+
   scan:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     timeout-minutes: 90
     runs-on: ubuntu-22.04
     strategy:
@@ -66,8 +88,8 @@ jobs:
           retention-days: 3
 
   report:
-    needs: scan
-    if: always()
+    needs: [gate, scan]
+    if: always() && needs.gate.outputs.run == 'true'
     runs-on: ubuntu-22.04
     concurrency: medellin-report
     steps:

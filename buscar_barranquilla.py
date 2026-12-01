@@ -153,7 +153,7 @@ def opt_key(o):
 
 
 def describe(i, o):
-    lines = [f"*{i}. {o['origin']}→BAQ · {fmt_date(o['date'])} · {fmt_cop(o['total'])}* ({o['kind']})"]
+    lines = [f"*{i}. {o['origin']}→{o.get('dest', DEST)} · {fmt_date(o['date'])} · {fmt_cop(o['total'])}* ({o['kind']})"]
     for (a, b, iso, leg) in o["legs"]:
         hours = f"{leg.get('dep') or ''}→{leg.get('arr') or ''}" if leg.get("dep") else ""
         url = leg["url"].replace("_", "%5F").replace("*", "%2A")

@@ -15,7 +15,7 @@ env:
   TZ: America/Bogota
   DATE_FROM: '2026-12-12'
   DATE_TO: '2026-12-18'
-  MAX_TOTAL: '199999'
+  MAX_TOTAL: '210000'
 
 jobs:
   scan:

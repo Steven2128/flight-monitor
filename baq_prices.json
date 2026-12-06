@@ -1,33 +1,39 @@
 {
  "best": [
   {
-   "key": "ADZ|2026-12-18|1 tiquete",
-   "total": 163800.0
-  },
-  {
-   "key": "ADZ|2026-12-14|1 tiquete",
-   "total": 178200.0
-  },
-  {
    "key": "ADZ|2026-12-16|1 tiquete",
    "total": 178200.0
   },
   {
-   "key": "MDE|2026-12-13|1 tiquete",
-   "total": 201515.0
+   "key": "ADZ|2026-12-18|1 tiquete",
+   "total": 178200.0
   },
   {
-   "key": "MDE|2026-12-14|1 tiquete",
-   "total": 201515.0
+   "key": "MDE|2026-12-16|1 tiquete",
+   "total": 193540.0
+  },
+  {
+   "key": "MDE|2026-12-17|1 tiquete",
+   "total": 193540.0
+  },
+  {
+   "key": "ADZ|2026-12-13|1 tiquete",
+   "total": 198200.0
+  },
+  {
+   "key": "ADZ|2026-12-14|1 tiquete",
+   "total": 198200.0
   }
  ],
- "last_run": "2026-12-04 21:31:33.583019",
+ "last_run": "2026-12-06 13:37:51.885467",
  "notified": {
   "ADZ|2026-12-13|1 tiquete": 178200.0,
   "ADZ|2026-12-14|1 tiquete": 178200.0,
   "ADZ|2026-12-16|1 tiquete": 178200.0,
   "ADZ|2026-12-18|1 tiquete": 163800.0,
   "MDE|2026-12-13|1 tiquete": 147846.0,
-  "MDE|2026-12-14|1 tiquete": 201515.0
+  "MDE|2026-12-14|1 tiquete": 201515.0,
+  "MDE|2026-12-16|1 tiquete": 193540.0,
+  "MDE|2026-12-17|1 tiquete": 193540.0
  }
 }

@@ -2,11 +2,11 @@
  "best": [
   {
    "key": "2026-12-13|1 tiquete",
-   "total": 139140.0
+   "total": 151721.0
   },
   {
    "key": "2026-12-15|1 tiquete",
-   "total": 151721.0
+   "total": 166999.0
   },
   {
    "key": "2026-12-16|1 tiquete",
@@ -17,151 +17,151 @@
    "total": 166999.0
   },
   {
-   "key": "2026-12-12|1 tiquete",
-   "total": 176500.0
+   "key": "2026-12-14|1 tiquete",
+   "total": 178995.0
   },
   {
-   "key": "2026-12-14|1 tiquete",
-   "total": 176500.0
+   "key": "2026-12-12|1 tiquete",
+   "total": 224100.0
   },
   {
    "key": "2026-12-18|1 tiquete",
-   "total": 208150.0
+   "total": 224100.0
   },
   {
    "key": "2026-12-11|1 tiquete",
    "total": 294310.0
   },
   {
-   "key": "2026-12-16|noche en CLO",
-   "total": 334140.0
-  },
-  {
-   "key": "2026-12-12|escala PEI",
-   "total": 356470.0
-  },
-  {
-   "key": "2026-12-14|escala CLO",
-   "total": 357230.0
-  },
-  {
-   "key": "2026-12-14|noche en CLO",
-   "total": 357230.0
-  },
-  {
-   "key": "2026-12-15|noche en BGA",
-   "total": 359179.0
-  },
-  {
    "key": "2026-12-14|escala BGA (revisar horas)",
-   "total": 367867.0
-  },
-  {
-   "key": "2026-12-14|noche en PEI",
-   "total": 374560.0
-  },
-  {
-   "key": "2026-12-12|escala CLO",
-   "total": 375440.0
-  },
-  {
-   "key": "2026-12-15|noche en CTG",
-   "total": 378860.0
-  },
-  {
-   "key": "2026-12-15|escala BGA",
-   "total": 378940.0
-  },
-  {
-   "key": "2026-12-14|noche en BGA",
-   "total": 387628.0
-  },
-  {
-   "key": "2026-12-16|noche en PEI",
-   "total": 391700.0
-  },
-  {
-   "key": "2026-12-16|noche en AXM",
-   "total": 396380.0
-  },
-  {
-   "key": "2026-12-13|noche en PEI",
-   "total": 396930.0
-  },
-  {
-   "key": "2026-12-16|noche en BGA",
-   "total": 401430.0
-  },
-  {
-   "key": "2026-12-16|escala BGA (revisar horas)",
-   "total": 401639.0
-  },
-  {
-   "key": "2026-12-16|escala CLO (revisar horas)",
-   "total": 402294.0
-  },
-  {
-   "key": "2026-12-15|escala CLO",
-   "total": 402450.0
-  },
-  {
-   "key": "2026-12-15|escala BGA (revisar horas)",
-   "total": 402949.0
-  },
-  {
-   "key": "2026-12-18|escala PEI",
-   "total": 406690.0
-  },
-  {
-   "key": "2026-12-16|noche en SMR",
-   "total": 406910.0
-  },
-  {
-   "key": "2026-12-15|escala CUC",
-   "total": 408090.0
-  },
-  {
-   "key": "2026-12-16|escala SMR (revisar horas)",
-   "total": 408220.0
-  },
-  {
-   "key": "2026-12-17|noche en SMR",
-   "total": 408220.0
+   "total": 387837.0
   },
   {
    "key": "2026-12-16|noche en CTG",
-   "total": 408490.0
-  },
-  {
-   "key": "2026-12-13|noche en CLO",
-   "total": 411620.0
-  },
-  {
-   "key": "2026-12-15|noche en AXM",
-   "total": 412328.0
+   "total": 439073.0
   },
   {
    "key": "2026-12-12|escala CTG (revisar horas)",
-   "total": 413963.0
+   "total": 448503.0
   },
   {
-   "key": "2026-12-17|escala PEI",
-   "total": 415030.0
+   "key": "2026-12-14|noche en BGA",
+   "total": 459237.0
   },
   {
-   "key": "2026-12-13|escala BGA",
-   "total": 416420.0
+   "key": "2026-12-14|noche en CTG",
+   "total": 459861.0
   },
   {
-   "key": "2026-12-16|noche en CUC",
-   "total": 419040.0
+   "key": "2026-12-15|escala CTG (revisar horas)",
+   "total": 471203.0
   },
   {
-   "key": "2026-12-11|noche en PEI",
-   "total": 420730.0
+   "key": "2026-12-16|escala CTG (revisar horas)",
+   "total": 471798.0
+  },
+  {
+   "key": "2026-12-12|escala SMR (revisar horas)",
+   "total": 472041.0
+  },
+  {
+   "key": "2026-12-14|escala BAQ (revisar horas)",
+   "total": 477300.0
+  },
+  {
+   "key": "2026-12-16|escala SMR (revisar horas)",
+   "total": 479041.0
+  },
+  {
+   "key": "2026-12-16|noche en SMR",
+   "total": 479041.0
+  },
+  {
+   "key": "2026-12-17|noche en SMR",
+   "total": 479041.0
+  },
+  {
+   "key": "2026-12-18|noche en BGA",
+   "total": 490177.0
+  },
+  {
+   "key": "2026-12-12|noche en CTG",
+   "total": 503928.0
+  },
+  {
+   "key": "2026-12-15|noche en CTG",
+   "total": 503928.0
+  },
+  {
+   "key": "2026-12-17|noche en CTG",
+   "total": 503928.0
+  },
+  {
+   "key": "2026-12-16|noche en BAQ",
+   "total": 509430.0
+  },
+  {
+   "key": "2026-12-17|escala SMR (revisar horas)",
+   "total": 513041.0
+  },
+  {
+   "key": "2026-12-13|escala CTG (revisar horas)",
+   "total": 519361.0
+  },
+  {
+   "key": "2026-12-18|noche en CLO",
+   "total": 522130.0
+  },
+  {
+   "key": "2026-12-14|noche en BAQ",
+   "total": 524900.0
+  },
+  {
+   "key": "2026-12-11|escala CTG (revisar horas)",
+   "total": 536058.0
+  },
+  {
+   "key": "2026-12-11|noche en CTG",
+   "total": 536058.0
+  },
+  {
+   "key": "2026-12-14|escala CTG (revisar horas)",
+   "total": 536058.0
+  },
+  {
+   "key": "2026-12-17|escala CTG (revisar horas)",
+   "total": 539253.0
+  },
+  {
+   "key": "2026-12-18|noche en CTG",
+   "total": 539253.0
+  },
+  {
+   "key": "2026-12-13|noche en CTG",
+   "total": 540133.0
+  },
+  {
+   "key": "2026-12-13|escala BAQ (revisar horas)",
+   "total": 541560.0
+  },
+  {
+   "key": "2026-12-11|noche en BGA",
+   "total": 546107.0
+  },
+  {
+   "key": "2026-12-17|noche en CLO",
+   "total": 548544.0
+  },
+  {
+   "key": "2026-12-18|escala CLO (revisar horas)",
+   "total": 555450.0
+  },
+  {
+   "key": "2026-12-18|escala SMR (revisar horas)",
+   "total": 556704.0
   }
  ],
- "last_run": "2026-12-05 21:06:17.284455",
+ "last_run": "2026-12-06 05:39:08.464085",
  "notified": {
   "2026-12-13|1 tiquete": 89900.0,
   "2026-12-15|1 tiquete": 60590.0,

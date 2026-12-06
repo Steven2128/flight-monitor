@@ -57,6 +57,7 @@
   "BAQ-BOG|2027-02-27": 104100.0,
   "BAQ-BOG|2027-02-28": 93980.0,
   "BOG-ADZ|2027-03-02": 98600.0,
+  "BOG-ADZ|2027-03-07": 80300.0,
   "BOG-ADZ|2027-03-08": 94400.0,
   "BOG-ADZ|2027-03-09": 98600.0,
   "BOG-ADZ|2027-03-15": 87400.0,
@@ -106,32 +107,32 @@
    "total": 820100.0
   }
  },
- "last_summary": "2026-12-05",
+ "last_summary": "2026-12-06",
  "prices": {
   "ADZ-BAQ|2027-03-01": {
    "airline": "Wingo",
    "arr": "11:12 a.m.",
-   "checked": "2026-12-01T02:09",
+   "checked": "2026-12-06T07:22",
    "dep": "9:42 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 105200.0
+   "price": 178200.0
   },
   "ADZ-BAQ|2027-03-02": {
    "airline": "Wingo",
    "arr": "12:12 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "10:42 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
   "ADZ-BAQ|2027-03-03": {
    "airline": "Wingo",
    "arr": "11:12 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "9:42 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
@@ -140,16 +141,16 @@
    "arr": "12:12 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "10:42 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
   "ADZ-BAQ|2027-03-05": {
    "airline": "Wingo",
    "arr": "11:52 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "10:22 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
@@ -158,7 +159,7 @@
    "arr": "5:45 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "4:15 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 178200.0
   },
@@ -167,16 +168,16 @@
    "arr": "11:53 a.m.",
    "checked": "2026-11-28T22:53",
    "dep": "10:23 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 298200.0
   },
   "ADZ-BAQ|2027-03-08": {
    "airline": "LATAM",
    "arr": "8:45 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "7:20 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 272700.0
   },
@@ -185,43 +186,43 @@
    "arr": "7:35 a.m.",
    "checked": "2026-12-01T02:09",
    "dep": "2:53 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": true,
    "price": 281000.0
   },
   "ADZ-BAQ|2027-03-10": {
    "airline": "Wingo",
    "arr": "11:12 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "9:42 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
   "ADZ-BAQ|2027-03-11": {
    "airline": "Wingo",
    "arr": "12:12 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "10:42 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
   "ADZ-BAQ|2027-03-12": {
    "airline": "Wingo",
    "arr": "11:52 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "10:22 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
   "ADZ-BAQ|2027-03-13": {
    "airline": "Wingo",
    "arr": "5:45 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "4:15 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
@@ -230,7 +231,7 @@
    "arr": "11:53 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "10:23 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 198200.0
   },
@@ -239,7 +240,7 @@
    "arr": "11:12 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "9:42 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 218200.0
   },
@@ -1020,27 +1021,27 @@
   "ADZ-BAQ|2027-06-10": {
    "airline": "Wingo",
    "arr": "12:12 p.m.",
-   "checked": "2026-11-28T12:05",
+   "checked": "2026-12-06T07:22",
    "dep": "10:43 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 178200.0
   },
   "ADZ-BAQ|2027-06-11": {
    "airline": "Wingo",
    "arr": "11:45 a.m.",
-   "checked": "2026-11-28T12:05",
+   "checked": "2026-12-06T07:22",
    "dep": "10:16 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 178200.0
   },
   "ADZ-BAQ|2027-06-12": {
    "airline": "Wingo",
    "arr": "11:05 a.m.",
-   "checked": "2026-11-29T22:38",
+   "checked": "2026-12-06T07:22",
    "dep": "9:36 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 178200.0
   },
@@ -1049,25 +1050,25 @@
    "arr": "11:45 a.m.",
    "checked": "2026-12-04T10:13",
    "dep": "10:16 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 178200.0
   },
   "ADZ-BAQ|2027-06-14": {
    "airline": "Wingo",
    "arr": "11:05 a.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "9:36 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 178200.0
   },
   "ADZ-BAQ|2027-06-15": {
    "airline": "Wingo",
    "arr": "12:10 p.m.",
-   "checked": "2026-11-29T22:38",
+   "checked": "2026-12-06T07:22",
    "dep": "10:41 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 178200.0
   },
@@ -1209,36 +1210,36 @@
   "ADZ-BOG|2027-03-01": {
    "airline": "JetSMART",
    "arr": "11:10 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "9:01 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 270300.0
+   "price": 249300.0
   },
   "ADZ-BOG|2027-03-02": {
    "airline": "LATAM",
    "arr": "10:50 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "8:40 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 259700.0
+   "price": 241900.0
   },
   "ADZ-BOG|2027-03-03": {
-   "airline": "JetSMART",
-   "arr": "11:45 p.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "4:16 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "airline": "LATAM",
+   "arr": "12:10 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "8:40 a.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 243900.0
+   "price": 274200.0
   },
   "ADZ-BOG|2027-03-04": {
    "airline": "JetSMART",
    "arr": "6:15 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "8:03 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 243900.0
   },
@@ -1247,61 +1248,61 @@
    "arr": "11:35 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "9:26 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 249300.0
   },
   "ADZ-BOG|2027-03-06": {
-   "airline": "LATAM",
-   "arr": "9:55 p.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "1:45 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "airline": "JetSMART",
+   "arr": "2:10 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "7:40 a.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 274200.0
+   "price": 267100.0
   },
   "ADZ-BOG|2027-03-07": {
    "airline": "LATAM",
    "arr": "9:50 a.m.",
    "checked": "2026-11-27T10:26",
    "dep": "10:52 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": true,
    "price": 274200.0
   },
   "ADZ-BOG|2027-03-08": {
    "airline": "JetSMART",
    "arr": "11:10 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "9:01 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 270300.0
+   "price": 249300.0
   },
   "ADZ-BOG|2027-03-09": {
    "airline": "LATAM",
-   "arr": "11:50 p.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "9:40 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "arr": "10:50 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "8:40 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 91700.0
+   "price": 241900.0
   },
   "ADZ-BOG|2027-03-10": {
    "airline": "JetSMART",
    "arr": "11:45 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "4:16 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 243900.0
   },
   "ADZ-BOG|2027-03-11": {
    "airline": "LATAM",
    "arr": "5:15 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "11:10 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 274200.0
   },
@@ -1310,16 +1311,16 @@
    "arr": "1:55 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "7:20 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 274200.0
   },
   "ADZ-BOG|2027-03-13": {
    "airline": "LATAM",
    "arr": "9:55 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "11:10 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 274200.0
   },
@@ -1328,16 +1329,16 @@
    "arr": "7:55 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "10:05 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": true,
    "price": 274200.0
   },
   "ADZ-BOG|2027-03-15": {
    "airline": "LATAM",
    "arr": "12:30 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "8:40 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 339200.0
   },
@@ -2118,36 +2119,36 @@
   "ADZ-BOG|2027-06-10": {
    "airline": "JetSMART",
    "arr": "2:05 p.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "11:55 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 249300.0
   },
   "ADZ-BOG|2027-06-11": {
    "airline": "JetSMART",
-   "arr": "1:10 p.m.",
-   "checked": "2026-11-29T22:38",
-   "dep": "11:00 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "arr": "11:30 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "9:20 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 198200.0
+   "price": 249300.0
   },
   "ADZ-BOG|2027-06-12": {
    "airline": "JetSMART",
    "arr": "10:40 a.m.",
-   "checked": "2026-11-29T22:38",
+   "checked": "2026-12-06T07:22",
    "dep": "8:30 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 198200.0
+   "price": 257600.0
   },
   "ADZ-BOG|2027-06-13": {
    "airline": "LATAM",
    "arr": "11:50 a.m.",
-   "checked": "2026-11-29T22:38",
+   "checked": "2026-12-06T07:22",
    "dep": "7:45 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 274200.0
   },
@@ -2156,16 +2157,16 @@
    "arr": "1:30 p.m.",
    "checked": "2026-12-04T10:13",
    "dep": "11:20 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 270300.0
   },
   "ADZ-BOG|2027-06-15": {
    "airline": "JetSMART",
    "arr": "11:00 p.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "8:50 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 249300.0
   },
@@ -2307,9 +2308,9 @@
   "BAQ-ADZ|2027-03-01": {
    "airline": "Wingo",
    "arr": "8:57 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "7:24 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
@@ -2318,16 +2319,16 @@
    "arr": "9:57 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "8:24 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
   "BAQ-ADZ|2027-03-03": {
    "airline": "Wingo",
    "arr": "8:57 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "7:24 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
@@ -2336,7 +2337,7 @@
    "arr": "9:57 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "8:24 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 233700.0
   },
@@ -2345,34 +2346,34 @@
    "arr": "9:37 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "8:04 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 313700.0
   },
   "BAQ-ADZ|2027-03-06": {
    "airline": "Wingo",
    "arr": "3:30 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "1:57 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 333700.0
   },
   "BAQ-ADZ|2027-03-07": {
    "airline": "Wingo",
    "arr": "9:38 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "8:06 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
   "BAQ-ADZ|2027-03-08": {
    "airline": "Wingo",
    "arr": "8:57 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "7:24 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
@@ -2381,7 +2382,7 @@
    "arr": "9:57 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "8:24 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
@@ -2390,16 +2391,16 @@
    "arr": "8:57 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "7:24 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 173700.0
   },
   "BAQ-ADZ|2027-03-11": {
    "airline": "Wingo",
    "arr": "9:57 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "8:24 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 193700.0
   },
@@ -2408,7 +2409,7 @@
    "arr": "12:52 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "11:22 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 163800.0
   },
@@ -2417,7 +2418,7 @@
    "arr": "3:30 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "1:57 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
@@ -2426,7 +2427,7 @@
    "arr": "9:38 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "8:06 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
@@ -2435,7 +2436,7 @@
    "arr": "8:57 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "7:24 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 105200.0
   },
@@ -3218,7 +3219,7 @@
    "arr": "9:55 a.m.",
    "checked": "2026-11-29T22:38",
    "dep": "8:24 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 173700.0
   },
@@ -3227,16 +3228,16 @@
    "arr": "9:31 a.m.",
    "checked": "2026-12-04T10:13",
    "dep": "8:00 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 173700.0
   },
   "BAQ-ADZ|2027-06-12": {
    "airline": "Wingo",
    "arr": "8:51 a.m.",
-   "checked": "2026-11-29T22:38",
+   "checked": "2026-12-06T07:22",
    "dep": "7:20 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 173700.0
   },
@@ -3245,34 +3246,34 @@
    "arr": "9:31 a.m.",
    "checked": "2026-12-04T10:13",
    "dep": "8:00 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 173700.0
   },
   "BAQ-ADZ|2027-06-14": {
    "airline": "Wingo",
    "arr": "8:51 a.m.",
-   "checked": "2026-11-29T22:38",
+   "checked": "2026-12-06T07:22",
    "dep": "7:20 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 173700.0
   },
   "BAQ-ADZ|2027-06-15": {
    "airline": "Wingo",
    "arr": "9:56 a.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "8:25 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 173700.0
   },
   "BAQ-ADZ|2027-06-16": {
    "airline": "Wingo",
    "arr": "8:51 a.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "7:20 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 173700.0
   },
@@ -3630,9 +3631,9 @@
   "BAQ-BOG|2027-01-29": {
    "airline": "LATAM",
    "arr": "6:10 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "4:35 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 180260.0
   },
@@ -3641,7 +3642,7 @@
    "arr": "3:15 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "1:38 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127900.0
   },
@@ -3655,20 +3656,20 @@
    "price": 180019.0
   },
   "BAQ-BOG|2027-02-01": {
-   "airline": "Wingo",
-   "arr": "2:50 p.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "1:14 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "airline": "JetSMART",
+   "arr": "5:30 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "1:17 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 180019.0
+   "price": 160150.0
   },
   "BAQ-BOG|2027-02-02": {
    "airline": "Wingo",
    "arr": "2:30 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "12:54 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
@@ -3684,9 +3685,9 @@
   "BAQ-BOG|2027-02-04": {
    "airline": "JetSMART",
    "arr": "9:50 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "8:13 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127900.0
   },
@@ -3695,7 +3696,7 @@
    "arr": "3:10 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "1:39 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127900.0
   },
@@ -3709,22 +3710,22 @@
    "price": 146940.0
   },
   "BAQ-BOG|2027-02-07": {
-   "airline": "LATAM",
-   "arr": "6:10 a.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "4:35 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "airline": "JetSMART",
+   "arr": "1:55 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "7:45 a.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 350670.0
+   "price": 348880.0
   },
   "BAQ-BOG|2027-02-08": {
-   "airline": "LATAM",
-   "arr": "12:30 a.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "9:25 p.m.",
-   "last_attempt": "2026-12-04T17:40",
-   "overnight": true,
-   "price": 401000.0
+   "airline": "Wingo",
+   "arr": "2:50 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "1:14 p.m.",
+   "last_attempt": "2026-12-06T07:22",
+   "overnight": false,
+   "price": 495845.0
   },
   "BAQ-BOG|2027-02-09": {
    "airline": "JetSMART",
@@ -3736,22 +3737,22 @@
    "price": 344530.0
   },
   "BAQ-BOG|2027-02-10": {
-   "airline": "JetSMART",
-   "arr": "1:05 p.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "11:28 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "airline": "Wingo",
+   "arr": "11:45 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "10:09 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 203460.0
+   "price": 248325.0
   },
   "BAQ-BOG|2027-02-11": {
-   "airline": "LATAM",
-   "arr": "10:45 a.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "9:10 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "airline": "JetSMART",
+   "arr": "9:50 a.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "8:13 a.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 180260.0
+   "price": 127900.0
   },
   "BAQ-BOG|2027-02-12": {
    "airline": "Wingo",
@@ -3765,20 +3766,20 @@
   "BAQ-BOG|2027-02-13": {
    "airline": "JetSMART",
    "arr": "3:15 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "1:38 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127900.0
   },
   "BAQ-BOG|2027-02-14": {
-   "airline": "JetSMART",
-   "arr": "6:40 p.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "5:03 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "airline": "LATAM",
+   "arr": "6:10 a.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "4:35 a.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 217620.0
+   "price": 209890.0
   },
   "BAQ-BOG|2027-02-15": {
    "airline": "Wingo",
@@ -3792,18 +3793,18 @@
   "BAQ-BOG|2027-02-16": {
    "airline": "Wingo",
    "arr": "2:30 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "12:54 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
   "BAQ-BOG|2027-02-17": {
    "airline": "Wingo",
    "arr": "10:20 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "8:44 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
@@ -3819,18 +3820,18 @@
   "BAQ-BOG|2027-02-19": {
    "airline": "Wingo",
    "arr": "11:25 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "9:49 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 151340.0
   },
   "BAQ-BOG|2027-02-20": {
    "airline": "Wingo",
    "arr": "8:40 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "7:04 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
@@ -3846,18 +3847,18 @@
   "BAQ-BOG|2027-02-22": {
    "airline": "Wingo",
    "arr": "2:50 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "1:14 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 151340.0
   },
   "BAQ-BOG|2027-02-23": {
    "airline": "Wingo",
    "arr": "2:30 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "12:54 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 117574.0
   },
@@ -3873,18 +3874,18 @@
   "BAQ-BOG|2027-02-25": {
    "airline": "Wingo",
    "arr": "2:30 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "12:54 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 117574.0
   },
   "BAQ-BOG|2027-02-26": {
    "airline": "Wingo",
    "arr": "11:25 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "9:49 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 117574.0
   },
@@ -3902,7 +3903,7 @@
    "arr": "6:40 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "5:03 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 146940.0
   },
@@ -3911,7 +3912,7 @@
    "arr": "12:45 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "11:08 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127900.0
   },
@@ -3920,43 +3921,43 @@
    "arr": "3:00 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "1:23 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127900.0
   },
   "BAQ-BOG|2027-03-03": {
    "airline": "JetSMART",
    "arr": "9:50 a.m.",
-   "checked": "2026-12-01T02:09",
+   "checked": "2026-12-06T07:22",
    "dep": "8:13 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 104100.0
+   "price": 127900.0
   },
   "BAQ-BOG|2027-03-04": {
    "airline": "Wingo",
    "arr": "2:30 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "12:54 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
   "BAQ-BOG|2027-03-05": {
    "airline": "Wingo",
    "arr": "11:25 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "9:49 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
   "BAQ-BOG|2027-03-06": {
    "airline": "Wingo",
    "arr": "8:40 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "7:04 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
@@ -3965,52 +3966,52 @@
    "arr": "10:55 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "9:19 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
   "BAQ-BOG|2027-03-08": {
    "airline": "JetSMART",
    "arr": "12:45 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "11:08 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127900.0
   },
   "BAQ-BOG|2027-03-09": {
    "airline": "JetSMART",
    "arr": "3:00 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "1:23 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127900.0
   },
   "BAQ-BOG|2027-03-10": {
    "airline": "Wingo",
    "arr": "10:20 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "8:44 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
   "BAQ-BOG|2027-03-11": {
    "airline": "Wingo",
    "arr": "2:30 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "12:54 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
   "BAQ-BOG|2027-03-12": {
    "airline": "Wingo",
    "arr": "11:25 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "9:49 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
@@ -4019,16 +4020,16 @@
    "arr": "8:40 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "7:04 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127302.0
   },
   "BAQ-BOG|2027-03-14": {
    "airline": "Wingo",
    "arr": "10:55 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "9:19 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 180019.0
   },
@@ -4037,7 +4038,7 @@
    "arr": "12:45 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "11:08 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 127900.0
   },
@@ -4816,56 +4817,56 @@
    "price": 201320.0
   },
   "BAQ-BOG|2027-06-10": {
-   "airline": "JetSMART",
-   "arr": "11:30 p.m.",
-   "checked": "2026-11-29T22:38",
-   "dep": "9:55 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "airline": "Wingo",
+   "arr": "2:30 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "12:56 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 104100.0
+   "price": 201320.0
   },
   "BAQ-BOG|2027-06-11": {
-   "airline": "JetSMART",
-   "arr": "11:10 p.m.",
-   "checked": "2026-11-29T22:38",
-   "dep": "9:35 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "airline": "Wingo",
+   "arr": "2:50 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "1:16 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 104100.0
+   "price": 201320.0
   },
   "BAQ-BOG|2027-06-12": {
    "airline": "Wingo",
    "arr": "10:50 p.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "9:16 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 201320.0
   },
   "BAQ-BOG|2027-06-13": {
-   "airline": "JetSMART",
-   "arr": "10:35 p.m.",
-   "checked": "2026-11-29T22:38",
-   "dep": "1:50 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "airline": "Wingo",
+   "arr": "10:55 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "9:21 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 154080.0
+   "price": 201320.0
   },
   "BAQ-BOG|2027-06-14": {
    "airline": "Wingo",
    "arr": "2:50 p.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "1:16 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 201320.0
   },
   "BAQ-BOG|2027-06-15": {
    "airline": "Wingo",
    "arr": "2:25 p.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "12:51 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 201320.0
   },
@@ -5006,10 +5007,10 @@
   },
   "BOG-ADZ|2027-03-01": {
    "airline": "LATAM",
-   "arr": "2:55 p.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "12:35 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "arr": "7:50 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "5:35 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 257700.0
   },
@@ -5018,16 +5019,16 @@
    "arr": "1:10 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "10:50 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 257700.0
   },
   "BOG-ADZ|2027-03-03": {
    "airline": "LATAM",
-   "arr": "7:55 p.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "5:40 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "arr": "6:00 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "3:45 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 257700.0
   },
@@ -5036,7 +5037,7 @@
    "arr": "7:55 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "5:45 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 372700.0
   },
@@ -5045,79 +5046,79 @@
    "arr": "8:44 p.m.",
    "checked": "2026-12-01T02:09",
    "dep": "6:20 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 256100.0
   },
   "BOG-ADZ|2027-03-06": {
    "airline": "LATAM",
-   "arr": "7:55 p.m.",
-   "checked": "2026-12-01T02:09",
-   "dep": "5:40 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "arr": "8:52 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "5:15 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 242700.0
+   "price": 285700.0
   },
   "BOG-ADZ|2027-03-07": {
    "airline": "JetSMART",
    "arr": "8:44 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "6:20 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 256100.0
+   "price": 80300.0
   },
   "BOG-ADZ|2027-03-08": {
    "airline": "LATAM",
    "arr": "6:00 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "3:45 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 257700.0
   },
   "BOG-ADZ|2027-03-09": {
    "airline": "JetSMART",
-   "arr": "6:45 p.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "10:20 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "arr": "11:14 a.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "8:50 a.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 258800.0
+   "price": 247800.0
   },
   "BOG-ADZ|2027-03-10": {
    "airline": "LATAM",
    "arr": "6:00 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "3:45 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 257700.0
+   "price": 240400.0
   },
   "BOG-ADZ|2027-03-11": {
    "airline": "LATAM",
    "arr": "7:55 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "5:40 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 300700.0
   },
   "BOG-ADZ|2027-03-12": {
-   "airline": "JetSMART",
-   "arr": "8:44 p.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "6:20 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "airline": "LATAM",
+   "arr": "10:10 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "10:35 a.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 284600.0
+   "price": 272700.0
   },
   "BOG-ADZ|2027-03-13": {
    "airline": "LATAM",
    "arr": "8:52 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "5:15 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 272700.0
   },
@@ -5126,27 +5127,27 @@
    "arr": "6:00 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "3:45 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 257700.0
   },
   "BOG-ADZ|2027-03-15": {
-   "airline": "JetSMART",
-   "arr": "10:54 a.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "8:30 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "airline": "LATAM",
+   "arr": "6:00 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "3:45 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 247800.0
+   "price": 257700.0
   },
   "BOG-ADZ|2027-03-16": {
    "airline": "LATAM",
    "arr": "6:00 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "3:45 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 257700.0
+   "price": 240400.0
   },
   "BOG-ADZ|2027-03-17": {
    "airline": "JetSMART",
@@ -5915,64 +5916,64 @@
   },
   "BOG-ADZ|2027-06-10": {
    "airline": "JetSMART",
-   "arr": "9:50 a.m.",
-   "checked": "2026-11-29T22:38",
-   "dep": "5:25 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "arr": "5:00 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "2:40 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 268300.0
+   "price": 247800.0
   },
   "BOG-ADZ|2027-06-11": {
    "airline": "LATAM",
    "arr": "6:50 a.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "4:35 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 272700.0
   },
   "BOG-ADZ|2027-06-12": {
    "airline": "JetSMART",
-   "arr": "11:18 a.m.",
-   "checked": "2026-11-29T22:38",
-   "dep": "4:50 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "arr": "7:50 a.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "5:30 a.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 268300.0
+   "price": 268800.0
   },
   "BOG-ADZ|2027-06-13": {
    "airline": "JetSMART",
-   "arr": "6:50 p.m.",
-   "checked": "2026-11-29T22:38",
-   "dep": "1:35 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "arr": "8:35 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "6:15 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 243100.0
+   "price": 247800.0
   },
   "BOG-ADZ|2027-06-14": {
    "airline": "LATAM",
    "arr": "6:50 a.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "4:35 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 272700.0
   },
   "BOG-ADZ|2027-06-15": {
    "airline": "JetSMART",
    "arr": "8:10 p.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "5:50 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 247800.0
   },
   "BOG-ADZ|2027-06-16": {
    "airline": "JetSMART",
    "arr": "2:40 p.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "12:20 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 268800.0
   },
@@ -6107,7 +6108,7 @@
    "arr": "10:34 a.m.",
    "checked": "2026-12-04T17:40",
    "dep": "8:55 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 126400.0
   },
@@ -6116,52 +6117,52 @@
    "arr": "12:44 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "11:05 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 126400.0
   },
   "BOG-BAQ|2027-03-03": {
    "airline": "JetSMART",
    "arr": "12:39 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "11:00 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 145440.0
+   "price": 126400.0
   },
   "BOG-BAQ|2027-03-04": {
-   "airline": "Wingo",
-   "arr": "7:39 a.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "6:00 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "airline": "JetSMART",
+   "arr": "1:04 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "11:25 a.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 149840.0
+   "price": 145440.0
   },
   "BOG-BAQ|2027-03-05": {
    "airline": "JetSMART",
    "arr": "8:59 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "7:20 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 126400.0
   },
   "BOG-BAQ|2027-03-06": {
    "airline": "JetSMART",
    "arr": "1:04 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "11:25 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 145440.0
+   "price": 126400.0
   },
   "BOG-BAQ|2027-03-07": {
    "airline": "JetSMART",
    "arr": "3:34 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "1:55 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 126400.0
   },
@@ -6170,16 +6171,16 @@
    "arr": "9:04 p.m.",
    "checked": "2026-12-01T02:09",
    "dep": "9:50 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": true,
    "price": 141800.0
   },
   "BOG-BAQ|2027-03-09": {
    "airline": "JetSMART",
    "arr": "12:44 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "11:05 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 126400.0
   },
@@ -6188,52 +6189,52 @@
    "arr": "12:39 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "11:00 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 126400.0
   },
   "BOG-BAQ|2027-03-11": {
    "airline": "JetSMART",
    "arr": "1:04 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "11:25 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 145440.0
+   "price": 126400.0
   },
   "BOG-BAQ|2027-03-12": {
    "airline": "Wingo",
    "arr": "4:14 p.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "2:35 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 149840.0
   },
   "BOG-BAQ|2027-03-13": {
-   "airline": "JetSMART",
-   "arr": "1:04 p.m.",
-   "checked": "2026-12-04T17:40",
-   "dep": "11:25 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "airline": "Wingo",
+   "arr": "6:24 p.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "4:45 p.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 126400.0
+   "price": 149840.0
   },
   "BOG-BAQ|2027-03-14": {
    "airline": "JetSMART",
    "arr": "3:34 p.m.",
    "checked": "2026-12-04T17:40",
    "dep": "1:55 p.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 126400.0
   },
   "BOG-BAQ|2027-03-15": {
    "airline": "JetSMART",
    "arr": "10:34 a.m.",
-   "checked": "2026-12-04T17:40",
+   "checked": "2026-12-06T07:22",
    "dep": "8:55 a.m.",
-   "last_attempt": "2026-12-04T17:40",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 126400.0
   },
@@ -7014,54 +7015,54 @@
   "BOG-BAQ|2027-06-10": {
    "airline": "Wingo",
    "arr": "7:37 a.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "6:00 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 199820.0
   },
   "BOG-BAQ|2027-06-11": {
    "airline": "Wingo",
    "arr": "7:37 a.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "6:00 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 199820.0
   },
   "BOG-BAQ|2027-06-12": {
    "airline": "Wingo",
    "arr": "8:32 p.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "6:55 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 199820.0
   },
   "BOG-BAQ|2027-06-13": {
    "airline": "Wingo",
    "arr": "4:57 p.m.",
-   "checked": "2026-12-04T10:13",
+   "checked": "2026-12-06T07:22",
    "dep": "3:20 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 199820.0
   },
   "BOG-BAQ|2027-06-14": {
-   "airline": "JetSMART",
-   "arr": "3:05 p.m.",
-   "checked": "2026-11-29T22:38",
-   "dep": "1:30 p.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "airline": "Wingo",
+   "arr": "7:37 a.m.",
+   "checked": "2026-12-06T07:22",
+   "dep": "6:00 a.m.",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
-   "price": 102600.0
+   "price": 199820.0
   },
   "BOG-BAQ|2027-06-15": {
    "airline": "Wingo",
    "arr": "7:37 a.m.",
    "checked": "2026-11-28T12:05",
    "dep": "6:00 a.m.",
-   "last_attempt": "2026-12-04T10:13",
+   "last_attempt": "2026-12-06T07:22",
    "overnight": false,
    "price": 199820.0
   },

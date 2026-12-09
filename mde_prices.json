@@ -1,15 +1,15 @@
 {
  "best": [
   {
-   "key": "2026-12-13|1 tiquete",
-   "total": 166999.0
+   "key": "2026-12-17|1 tiquete",
+   "total": 161860.0
   },
   {
    "key": "2026-12-15|1 tiquete",
    "total": 166999.0
   },
   {
-   "key": "2026-12-17|1 tiquete",
+   "key": "2026-12-16|1 tiquete",
    "total": 166999.0
   },
   {
@@ -17,11 +17,11 @@
    "total": 176500.0
   },
   {
-   "key": "2026-12-14|1 tiquete",
-   "total": 176500.0
+   "key": "2026-12-13|1 tiquete",
+   "total": 178995.0
   },
   {
-   "key": "2026-12-16|1 tiquete",
+   "key": "2026-12-14|1 tiquete",
    "total": 178995.0
   },
   {
@@ -29,139 +29,139 @@
    "total": 224100.0
   },
   {
-   "key": "2026-12-11|1 tiquete",
-   "total": 294310.0
-  },
-  {
-   "key": "2026-12-16|noche en CLO",
-   "total": 349020.0
-  },
-  {
-   "key": "2026-12-15|escala BGA",
-   "total": 378940.0
-  },
-  {
-   "key": "2026-12-15|noche en BGA",
-   "total": 379149.0
-  },
-  {
-   "key": "2026-12-14|noche en PEI",
-   "total": 380630.0
-  },
-  {
-   "key": "2026-12-14|noche en CLO",
-   "total": 383650.0
-  },
-  {
-   "key": "2026-12-16|noche en PEI",
-   "total": 391700.0
-  },
-  {
-   "key": "2026-12-16|noche en BGA",
-   "total": 401430.0
+   "key": "2026-12-16|escala CLO",
+   "total": 348275.0
   },
   {
    "key": "2026-12-16|escala CLO (revisar horas)",
-   "total": 402294.0
+   "total": 348275.0
   },
   {
-   "key": "2026-12-18|escala PEI",
-   "total": 406690.0
+   "key": "2026-12-16|noche en CLO",
+   "total": 350090.0
   },
   {
-   "key": "2026-12-12|escala CLO",
-   "total": 408400.0
+   "key": "2026-12-11|1 tiquete",
+   "total": 360950.0
   },
   {
-   "key": "2026-12-16|noche en AXM",
-   "total": 409470.0
+   "key": "2026-12-14|noche en BGA",
+   "total": 387628.0
   },
   {
    "key": "2026-12-14|escala CLO",
-   "total": 409674.0
+   "total": 390990.0
   },
   {
    "key": "2026-12-14|escala CLO (revisar horas)",
-   "total": 409674.0
+   "total": 390990.0
+  },
+  {
+   "key": "2026-12-14|noche en CLO",
+   "total": 406260.0
+  },
+  {
+   "key": "2026-12-12|escala PEI",
+   "total": 407880.0
+  },
+  {
+   "key": "2026-12-15|noche en CTG",
+   "total": 408906.0
+  },
+  {
+   "key": "2026-12-16|noche en PEI",
+   "total": 410740.0
   },
   {
    "key": "2026-12-14|escala AXM (revisar horas)",
    "total": 412328.0
   },
   {
+   "key": "2026-12-14|noche en PEI",
+   "total": 420730.0
+  },
+  {
+   "key": "2026-12-17|noche en CLO",
+   "total": 423725.0
+  },
+  {
    "key": "2026-12-15|noche en AXM",
-   "total": 412328.0
-  },
-  {
-   "key": "2026-12-12|escala CTG (revisar horas)",
-   "total": 413963.0
-  },
-  {
-   "key": "2026-12-15|noche en CTG",
-   "total": 416230.0
-  },
-  {
-   "key": "2026-12-14|noche en BGA",
-   "total": 416420.0
+   "total": 424818.0
   },
   {
    "key": "2026-12-14|escala BGA (revisar horas)",
-   "total": 416629.0
-  },
-  {
-   "key": "2026-12-15|escala CLO",
-   "total": 417330.0
+   "total": 438318.0
   },
   {
    "key": "2026-12-18|noche en PEI",
-   "total": 422760.0
+   "total": 440250.0
   },
   {
-   "key": "2026-12-16|escala BGA (revisar horas)",
-   "total": 425439.0
+   "key": "2026-12-18|escala AXM (revisar horas)",
+   "total": 440648.0
   },
   {
-   "key": "2026-12-16|escala AXM (revisar horas)",
-   "total": 426130.0
+   "key": "2026-12-14|escala CTG",
+   "total": 441036.0
   },
   {
-   "key": "2026-12-15|escala BGA (revisar horas)",
-   "total": 426749.0
+   "key": "2026-12-14|escala CTG (revisar horas)",
+   "total": 441036.0
   },
   {
-   "key": "2026-12-15|escala CUC",
-   "total": 427130.0
+   "key": "2026-12-15|escala CLO (revisar horas)",
+   "total": 442990.0
   },
   {
-   "key": "2026-12-16|noche en CTG",
-   "total": 434910.0
+   "key": "2026-12-15|noche en CLO",
+   "total": 442990.0
   },
   {
-   "key": "2026-12-16|noche en CUC",
-   "total": 438080.0
+   "key": "2026-12-12|escala CTG (revisar horas)",
+   "total": 446093.0
   },
   {
-   "key": "2026-12-13|escala BGA",
-   "total": 440110.0
-  },
-  {
-   "key": "2026-12-12|noche en AXM",
-   "total": 442790.0
+   "key": "2026-12-14|noche en AXM",
+   "total": 452550.0
   },
   {
    "key": "2026-12-17|noche en AXM",
-   "total": 443030.0
+   "total": 452550.0
+  },
+  {
+   "key": "2026-12-18|escala PEI",
+   "total": 456430.0
+  },
+  {
+   "key": "2026-12-16|escala SMR (revisar horas)",
+   "total": 459071.0
+  },
+  {
+   "key": "2026-12-17|noche en SMR",
+   "total": 459071.0
+  },
+  {
+   "key": "2026-12-16|escala BGA",
+   "total": 462710.0
   },
   {
    "key": "2026-12-17|noche en CUC",
-   "total": 443840.0
+   "total": 462880.0
   },
   {
-   "key": "2026-12-13|escala CLO",
-   "total": 444580.0
+   "key": "2026-12-13|noche en CLO",
+   "total": 467660.0
+  },
+  {
+   "key": "2026-12-17|escala CLO (revisar horas)",
+   "total": 470604.0
+  },
+  {
+   "key": "2026-12-16|escala BGA (revisar horas)",
+   "total": 470659.0
   }
  ],
- "last_run": "2026-12-07 04:45:38.017397",
+ "last_run": "2026-12-09 17:34:59.079326",
  "notified": {
   "2026-12-13|1 tiquete": 89900.0,
   "2026-12-15|1 tiquete": 60590.0,

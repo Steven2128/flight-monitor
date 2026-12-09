@@ -1,23 +1,19 @@
 {
  "best": [
   {
-   "key": "ADZ|2026-12-16|1 tiquete",
-   "total": 178200.0
-  },
-  {
    "key": "ADZ|2026-12-18|1 tiquete",
    "total": 178200.0
   },
   {
-   "key": "MDE|2026-12-15|1 tiquete",
-   "total": 193540.0
+   "key": "ADZ|2026-12-16|1 tiquete",
+   "total": 198200.0
   },
   {
    "key": "MDE|2026-12-16|1 tiquete",
    "total": 201515.0
   }
  ],
- "last_run": "2026-12-07 17:32:44.327888",
+ "last_run": "2026-12-09 01:20:54.089707",
  "notified": {
   "ADZ|2026-12-13|1 tiquete": 178200.0,
   "ADZ|2026-12-14|1 tiquete": 178200.0,

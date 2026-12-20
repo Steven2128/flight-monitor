@@ -239,12 +239,20 @@ _ROW_RE = re.compile(
     r'Sale de .+? el \w+, (\w+ \d+) a las ' + _T + r' y llega a .+? el \w+, (\w+ \d+) a las ' + _T +
     r'.*?Duración total: (?:(\d+) h)?\s*(?:(\d+) min)?', re.S)
 
-_http = requests.Session()
-_http.headers.update({
-    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                   "(KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"),
-    "Accept-Language": "es-CO,es;q=0.9",
-})
+# la misma fila en inglés (a veces Google responde en inglés a IPs de fuera de Colombia)
+_LABEL_EN_RE = re.compile(r'aria-label="(From \d+ Colombian pesos[^"]*)"')
+_TE = r'(\d{1,2}:\d{2}\s?[AP]M)'
+_ROW_EN_RE = re.compile(
+    r'From (\d+) Colombian pesos.*?(Nonstop|(\d+) stops?) flight with (.+?)\.\s.*?'
+    r'Leaves .+? at ' + _TE + r' on \w+, (\w+ \d+) and arrives at .+? at ' + _TE + r' on \w+, (\w+ \d+)\.'
+    r'\s*Total duration (?:(\d+) hr)?\s*(?:(\d+) min)?', re.S)
+
+UA_DESKTOP = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36")
+UA_IPHONE = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 "
+             "(KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1")
+CONSENT = "SOCS=CAESHAgBEhJnd3NfMjAyNDA1MjktMF9SQzIaAmVzIAEaBgiA_LyyBg; CONSENT=YES+"
+HTTP_ATTEMPTS = int(os.environ.get("HTTP_ATTEMPTS", "8"))
 
 def parse_results_html(text):
     import html as _html
@@ -256,6 +264,22 @@ def parse_results_html(text):
             continue
         price, direct, airline, stops, d1, dep, d2, arr, h, mi = m.groups()
         r = {"price": float(price), "airline": airline.strip(), "stops": 0 if direct else int(stops or 0),
+             "dep_time": dep, "arr_time": arr, "overnight": d1 != d2,
+             "minutes": int(h or 0) * 60 + int(mi or 0)}
+        k = (r["price"], r["airline"], dep, arr)
+        if k not in seen:
+            seen.add(k)
+            rows.append(r)
+    for lab in _LABEL_EN_RE.findall(text):
+        lab = _html.unescape(lab).replace("\u202f", " ").replace("\xa0", " ")
+        m = _ROW_EN_RE.search(lab)
+        if not m:
+            continue
+        price, kind, stops, airline, dep, d1, arr, d2, h, mi = m.groups()
+        dep = dep.replace("AM", "a.m.").replace("PM", "p.m.")
+        arr = arr.replace("AM", "a.m.").replace("PM", "p.m.")
+        r = {"price": float(price), "airline": airline.strip(),
+             "stops": 0 if kind == "Nonstop" else int(stops or 0),
              "dep_time": dep, "arr_time": arr, "overnight": d1 != d2,
              "minutes": int(h or 0) * 60 + int(mi or 0)}
         k = (r["price"], r["airline"], dep, arr)
@@ -284,29 +308,42 @@ def pick_best(rows, url):
         "n_flights":   len(rows),
     }
 
-def _scrape_http(origin, destination, dep_date, attempts=3):
-    import time
-    url = gf_search_url(origin, destination, dep_date)
-    for i in range(attempts):
+def _http_variants(origin, destination, dep_date):
+    """Google responde distinto según idioma/agente/cookies: se rota entre formas que funcionan."""
+    tfs_url = gf_search_url(origin, destination, dep_date)
+    q_url = gf_query_url(origin, destination, dep_date)
+    en = lambda u: u.replace("hl=es-419", "hl=en").replace("&gl=CO", "")
+    return [
+        (tfs_url, UA_DESKTOP, None),
+        (en(q_url), UA_IPHONE, None),
+        (en(tfs_url), UA_IPHONE, CONSENT),
+        (en(q_url), UA_IPHONE, CONSENT),
+        (tfs_url, UA_IPHONE, CONSENT),
+        (q_url, UA_DESKTOP, CONSENT),
+    ]
+
+def _scrape_http(origin, destination, dep_date, attempts=None):
+    import time, random
+    variants = _http_variants(origin, destination, dep_date)
+    for i in range(attempts or HTTP_ATTEMPTS):
+        url, ua, cookie = variants[i % len(variants)]
+        headers = {"User-Agent": ua, "Accept-Language": "es-CO,es;q=0.9"}
+        if cookie:
+            headers["Cookie"] = cookie
         try:
-            r = _http.get(url, timeout=40)
+            r = requests.get(url, headers=headers, timeout=40)
             if r.status_code == 200:
                 rows = parse_results_html(r.text)
                 if rows:
-                    return pick_best(rows, url)
+                    return pick_best(rows, variants[0][0])
                 if os.environ.get("SCRAPE_DEBUG"):
-                    import html as _h
-                    labs = re.findall(r'aria-label="([^"]{30,300})"', r.text)
                     title = re.search(r"<title>(.*?)</title>", r.text, re.S)
-                    print(f"    🐞 {r.url[:90]} len={len(r.text)} title={title.group(1)[:80] if title else None} "
-                          f"COP={r.text.count('COP')} labels={len(labs)}")
-                    for l in labs[:6]:
-                        print("       ·", _h.unescape(l)[:220])
+                    print(f"    🐞 intento {i + 1}: {title.group(1)[:60] if title else None}")
             else:
                 print(f"    ⚠️  HTTP {r.status_code}")
         except Exception as e:
             print(f"    ⚠️  HTTP: {str(e)[:80]}")
-        time.sleep(3 * (i + 1))
+        time.sleep(1.5 + random.random() * 2)
     return None, None
 
 def get_cheapest_price(origin, destination, dep_date, max_attempts=2):

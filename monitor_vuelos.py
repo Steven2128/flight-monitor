@@ -41,44 +41,120 @@ def accept_cookies(page):
 
 PRICE_RE    = re.compile(r'COP\s*(\d{1,3}(?:[.,]\d{3})+)', re.IGNORECASE)
 TIME_RE     = re.compile(r'\d{1,2}:\d{2}\s?[ap]\.?\s?m\.?', re.IGNORECASE)
-DURATION_RE = re.compile(r'\d+\s*h(?:\s*\d+\s*min)?')
+DURATION_RE = re.compile(r'(\d+)\s*h(?:\s*(\d+)\s*min)?|(\d+)\s*min')
+STOPS_RE    = re.compile(r'(\d+)\s*parada', re.IGNORECASE)
+AIRLINES    = ["LATAM", "Avianca", "Wingo", "JetSMART", "Clic", "Satena", "Copa", "Easyfly"]
 
-def extract_first_price_from_section(page):
-    """Primer precio COP de 'Todos los vuelos' (ya ordenado por precio) + hora salida/llegada/aerolínea."""
+# vuelo "razonable": nacional, sin escalas eternas
+MAX_FLIGHT_MINUTES = int(os.environ.get("MAX_FLIGHT_MINUTES", "480"))
+
+def _b64(data):
+    import base64
+    return base64.urlsafe_b64encode(data).decode().rstrip("=")
+
+def _vi(n):
+    out = b""
+    while True:
+        x, n = n & 0x7f, n >> 7
+        if n:
+            out += bytes([x | 0x80])
+        else:
+            return out + bytes([x])
+
+def _pb_s(f, b): return _vi(f << 3 | 2) + _vi(len(b)) + b
+def _pb_v(f, n): return _vi(f << 3) + _vi(n)
+
+def gf_search_url(origin, destination, iso):
+    """URL de búsqueda solo ida en el formato 'tfs' que arma el propio Google Flights."""
+    ap = lambda c: _pb_v(1, 1) + _pb_s(2, c.encode())
+    leg = _pb_s(2, iso.encode()) + _pb_s(13, ap(origin)) + _pb_s(14, ap(destination))
+    info = (_pb_v(1, 28) + _pb_v(2, 2) + _pb_s(3, leg) + _pb_v(8, 1) + _pb_v(9, 1)
+            + _pb_v(14, 1) + _pb_s(16, _pb_v(1, 2**64 - 1)) + _pb_v(19, 2))
+    return f"https://www.google.com/travel/flights/search?tfs={_b64(info)}&hl=es-419&curr=COP"
+
+def gf_query_url(origin, destination, iso):
+    from urllib.parse import quote
+    q = quote(f"Flights from {origin} to {destination} on {iso} oneway")
+    return f"https://www.google.com/travel/flights?q={q}&curr=COP&hl=es-419"
+
+def _to_cop(s):
+    return float(s.replace(".", "").replace(",", ""))
+
+def parse_flight_row(text):
+    """Texto de una fila de resultados → dict (precio, horas, aerolínea, duración, escalas)."""
+    prices = PRICE_RE.findall(text)
+    times = TIME_RE.findall(text)
+    if not prices or len(times) < 2:
+        return None
+    price = _to_cop(prices[-1])
+    if not 20_000 < price < 5_000_000:
+        return None
+    dep, arr = times[0], times[1]
+    after = text[text.find(arr) + len(arr):]
+    overnight = after.lstrip().startswith("+1")
+    dm = DURATION_RE.search(after)
+    minutes = None
+    if dm:
+        minutes = int(dm.group(1) or 0) * 60 + int(dm.group(2) or 0) if dm.group(1) else int(dm.group(3))
+    stops = 0 if "Directo" in text else (int(STOPS_RE.search(text).group(1)) if STOPS_RE.search(text) else None)
+    airline = next((a for a in AIRLINES if a.lower() in text.lower()), None)
+    if not airline:
+        for line in after.split("\n"):
+            line = line.strip(" +1–-·\t")
+            if line and not line[0].isdigit():
+                airline = line.split("·")[0].split("Operado por")[0].strip() or None
+                break
+    return {"price": price, "dep_time": dep, "arr_time": arr, "overnight": overnight,
+            "minutes": minutes, "stops": stops, "airline": airline}
+
+def _results_ready(page, timeout):
     try:
-        body = page.inner_text("body")
-        idx = body.find("Todos los vuelos")
-        section = body[idx:idx + 2000] if idx >= 0 else body
-        m = PRICE_RE.search(section)
-        if m:
-            val = float(m.group(1).replace(".", "").replace(",", ""))
-            if 20_000 < val < 5_000_000:
-                pre = section[:m.start()]
-                times = TIME_RE.findall(pre)
-                dep_time = times[-2] if len(times) >= 2 else None
-                arr_time = times[-1] if len(times) >= 1 else None
+        page.locator("li").filter(has_text="COP").first.wait_for(timeout=timeout)
+        return True
+    except Exception:
+        return False
 
-                airline = None
-                if arr_time:
-                    arr_pos = pre.rfind(arr_time)
-                    after_arr = pre[arr_pos + len(arr_time):]
-                    dur_m = DURATION_RE.search(after_arr)
-                    raw = after_arr[:dur_m.start()] if dur_m else after_arr
-                    raw = raw.strip(" \n\t–—-")
-                    if raw:
-                        airline = raw.split("Operado por")[0].strip()
+def _fill_form(page, origin, destination):
+    """Si Google muestra la portada en vez de resultados, llenar origen/destino y buscar."""
+    for label, code in (("Desde", origin), ("dónde quieres", destination)):
+        box = page.locator(f'input[aria-label*="{label}"]').first
+        box.click(timeout=5000)
+        page.wait_for_timeout(400)
+        page.keyboard.press("Control+A")
+        page.keyboard.type(code, delay=60)
+        page.wait_for_timeout(1500)
+        page.locator('li[role="option"]').filter(has_text=code).first.click(timeout=5000)
+        page.wait_for_timeout(600)
+    page.locator('button[aria-label*="Buscar"], button:has-text("Buscar")').first.click(timeout=5000)
 
-                return val, dep_time, arr_time, airline
-    except:
-        pass
-    return None, None, None, None
+def _load_results(page, origin, destination, dep_date):
+    for url in (gf_search_url(origin, destination, dep_date), gf_query_url(origin, destination, dep_date)):
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        except Exception as e:
+            print(f"    ⚠️  carga: {str(e)[:80]}")
+            continue
+        accept_cookies(page)
+        if _results_ready(page, 15000):
+            return True
+        if page.locator("text=Se produjo un error").count() > 0:
+            try:
+                page.click("text=Volver a cargar", timeout=5000)
+                if _results_ready(page, 15000):
+                    return True
+            except Exception:
+                pass
+        if page.locator("text=Se produjo un error").count() == 0:
+            try:  # portada sin resultados: usar el formulario
+                _fill_form(page, origin, destination)
+                if _results_ready(page, 20000):
+                    return True
+            except Exception as e:
+                print(f"    ⚠️  formulario: {str(e)[:80]}")
+    return False
 
 def _scrape_once(pw, origin, destination, dep_date, tag):
-    """Carga Google Flights: Más económicos → Ordenado por precio → primer precio."""
-    from urllib.parse import quote
-    q = quote(f"Flights from {origin} to {destination} on {dep_date} oneway")
-    url = f"https://www.google.com/travel/flights?q={q}&curr=COP&hl=es-419"
-
+    """Carga Google Flights → pestaña 'Más económicos' → lee vuelo por vuelo."""
     browser = pw.chromium.launch(
         headless=True, channel="chromium",  # headless nuevo: Google bloquea el viejo
         args=["--no-sandbox", "--disable-dev-shm-usage",
@@ -88,7 +164,7 @@ def _scrape_once(pw, origin, destination, dep_date, tag):
         user_agent=(
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
             "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/124.0.0.0 Safari/537.36"
+            "Chrome/131.0.0.0 Safari/537.36"
         ),
         locale="es-CO",
         timezone_id="America/Bogota",
@@ -99,68 +175,65 @@ def _scrape_once(pw, origin, destination, dep_date, tag):
     price, details = None, None
 
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=60000)
-        accept_cookies(page)
-        page.wait_for_timeout(3000)
+        if not _load_results(page, origin, destination, dep_date):
+            page.screenshot(path=f"debug_{origin}_{destination}_{dep_date}_{tag}.png")
+            browser.close()
+            return None, None
 
-        # Google a veces devuelve una página de error transitoria ("Se produjo un error")
-        if page.locator("text=Se produjo un error").count() > 0:
-            print("    ⚠️  Google devolvió página de error, reintentando carga...")
+        # pestaña "Más económicos" (ordena por precio)
+        try:
+            tab = page.get_by_role("tab").filter(has_text="Más económicos")
+            if tab.count():
+                tab.first.click(timeout=5000)
+                page.wait_for_timeout(3500)
+        except Exception:
+            pass
+        # desplegar todos los vuelos
+        try:
+            more = page.locator("button, [role=button]").filter(has_text=re.compile("más vuelos", re.I))
+            if more.count():
+                more.first.click(timeout=5000)
+                page.wait_for_timeout(3000)
+        except Exception:
+            pass
+
+        rows, seen = [], set()
+        for li in page.locator("li").filter(has_text="COP").all():
             try:
-                page.click("text=Volver a cargar", timeout=5000)
-                page.wait_for_timeout(4000)
-            except:
-                pass
+                r = parse_flight_row(li.inner_text(timeout=2000))
+            except Exception:
+                r = None
+            if r:
+                k = (r["dep_time"], r["arr_time"], r["airline"], r["price"])
+                if k not in seen:
+                    seen.add(k)
+                    rows.append(r)
 
-        # 1. Pestaña "Más económicos"
-        try:
-            page.click('text=Más económicos', timeout=8000)
-            page.wait_for_timeout(4000)
-        except:
-            pass
-
-        # 2. Abrir dropdown de orden
-        try:
-            page.click('text=Ordenado por vuelos principales', timeout=8000)
-            page.wait_for_timeout(2000)
-        except:
-            pass
-
-        # 3. Seleccionar "Precio" en el dropdown (role=menuitemradio evita falsos positivos)
-        try:
-            page.wait_for_selector('[role="menuitemradio"]', timeout=5000)
-            for item in page.locator('[role="menuitemradio"]').all():
-                if item.inner_text().strip() == 'Precio':
-                    item.click(timeout=3000)
-                    break
-            page.wait_for_timeout(4000)
-        except:
-            pass
-
-        # Esperar resultados ordenados
-        try:
-            page.wait_for_selector('div[role="listitem"], div[role="list"]', timeout=25000)
-        except:
-            pass
-        page.wait_for_timeout(3000)
-
-        page.screenshot(path=f"result_{origin}_{destination}_{dep_date}_{tag}.png")
-
-        price, dep_time, arr_time, airline = extract_first_price_from_section(page)
-        if price:
+        ok = [r for r in rows if not r["overnight"]
+              and (r["minutes"] is None or r["minutes"] <= MAX_FLIGHT_MINUTES)]
+        if rows:
+            best = min(ok or rows, key=lambda r: r["price"])
+            latam = [r["price"] for r in ok if (r["airline"] or "").upper() == "LATAM"]
+            price = best["price"]
             details = {
-                "source":    "Google Flights",
-                "url":       page.url,
-                "dep_time":  dep_time,
-                "arr_time":  arr_time,
-                "airline":   airline,
+                "source":      "Google Flights",
+                "url":         page.url,
+                "dep_time":    best["dep_time"],
+                "arr_time":    best["arr_time"],
+                "airline":     ("+1 " if best["overnight"] else "") + (best["airline"] or ""),
+                "minutes":     best["minutes"],
+                "stops":       best["stops"],
+                "latam_price": min(latam) if latam else None,
+                "n_flights":   len(rows),
             }
+        else:
+            page.screenshot(path=f"debug_{origin}_{destination}_{dep_date}_{tag}.png")
 
     except Exception as e:
         print(f"    ⚠️  Error: {e}")
         try:
-            page.screenshot(path=f"debug_{origin}_{destination}_{dep_date}_{tag}.png", full_page=True)
-        except:
+            page.screenshot(path=f"debug_{origin}_{destination}_{dep_date}_{tag}.png")
+        except Exception:
             pass
 
     browser.close()

@@ -31,6 +31,7 @@ try {
     git pull -q --rebase --autostash $remote master 2>&1 | Out-File -Append -Encoding utf8 $log
 
     $env:PYTHONIOENCODING = "utf-8"
+    $env:PYTHONUNBUFFERED = "1"   # log en vivo
     $env:QUERIES_PER_RUN  = "400"
     $env:WORKERS          = "3"
     $env:BROWSER_FALLBACK = "0"
@@ -43,7 +44,7 @@ try {
     git diff --staged --quiet
     if ($LASTEXITCODE -ne 0) {
         git commit -q -m "chore: update trip prices (PC) [skip ci]"
-        git pull -q --rebase $remote master 2>&1 | Out-File -Append -Encoding utf8 $log
+        git pull -q --rebase --autostash $remote master 2>&1 | Out-File -Append -Encoding utf8 $log
         git push -q $remote HEAD:master 2>&1 | Out-File -Append -Encoding utf8 $log
     }
 } finally {

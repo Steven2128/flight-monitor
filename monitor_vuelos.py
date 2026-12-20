@@ -294,6 +294,14 @@ def _scrape_http(origin, destination, dep_date, attempts=3):
                 rows = parse_results_html(r.text)
                 if rows:
                     return pick_best(rows, url)
+                if os.environ.get("SCRAPE_DEBUG"):
+                    import html as _h
+                    labs = re.findall(r'aria-label="([^"]{30,300})"', r.text)
+                    title = re.search(r"<title>(.*?)</title>", r.text, re.S)
+                    print(f"    🐞 {r.url[:90]} len={len(r.text)} title={title.group(1)[:80] if title else None} "
+                          f"COP={r.text.count('COP')} labels={len(labs)}")
+                    for l in labs[:6]:
+                        print("       ·", _h.unescape(l)[:220])
             else:
                 print(f"    ⚠️  HTTP {r.status_code}")
         except Exception as e:

@@ -156,6 +156,8 @@ def fresh(rec):
     """Precio consultado hace poco (los viejos ya no sirven: las tarifas suben)."""
     if not rec or not rec.get("price") or not rec.get("checked"):
         return False
+    if "latam" not in rec:  # medido con el lector viejo (precios poco fiables)
+        return False
     age = datetime.now() - datetime.fromisoformat(rec["checked"])
     return age <= timedelta(days=MAX_AGE_DAYS)
 
@@ -292,7 +294,7 @@ def flight_alerts(cfg, state, since=""):
                        f"{airline} {rec.get('dep') or ''}{extra}\n   {url}")
     return out
 
-def cheapest_lines(cfg, prices, top=3):
+def cheapest_lines(cfg, prices, top=5):
     lines = []
     for s in cfg.get("scans", []):
         if len(s["routes"]) != 1:
@@ -364,9 +366,6 @@ def main():
     if state.get("cfg_sig") != sig:
         print("🔄 Criterios nuevos: se reinician avisos y mejores planes.")
         state["alerts"], state["best"], state["cfg_sig"] = {}, {}, sig
-        for rec in state["prices"].values():
-            rec.pop("last_attempt", None)  # revisar todas las fechas de nuevo
-            rec.pop("checked", None)       # y no usar precios viejos hasta re-consultarlos
         send_telegram("🔄 *Planificador:* criterios nuevos, revisando de nuevo todas las fechas:\n"
                       + "\n".join(f"• {g['label']}: {fmt_date(g['from'])} → {fmt_date(g['to'])}"
                                    for g in cfg.get("group_trips", [])))

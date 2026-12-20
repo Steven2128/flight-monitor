@@ -3,11 +3,11 @@
 
   "scans": [
     {
-      "label": "Regreso Barranquilla → Bogotá",
+      "label": "Barranquilla → Bogotá (~80k)",
       "routes": ["BAQ-BOG"],
-      "from": "2027-01-04",
-      "to": "2027-02-28",
-      "alert_below": 115000
+      "from": "2027-02-15",
+      "to": "2027-03-31",
+      "alert_below": 90000
     },
     {
       "label": "San Andrés (vuelos y conexiones)",

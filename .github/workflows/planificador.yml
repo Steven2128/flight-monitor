@@ -1,8 +1,8 @@
 name: 🧳 Planificador de viajes
 
+# Corre en el PC del usuario (correr_planificador.ps1 + tarea programada):
+# Google bloquea casi todas las búsquedas desde GitHub. Aquí queda solo manual.
 on:
-  schedule:
-    - cron: '30 * * * *'
   workflow_dispatch:
     inputs:
       force_summary:
@@ -59,8 +59,10 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
           FORCE_SUMMARY:      ${{ inputs.force_summary && '1' || '0' }}
-          QUERIES_PER_RUN:    150
+          QUERIES_PER_RUN:    400
           WORKERS:            3
+          BROWSER_FALLBACK:   '0'
+
         run: python planificador.py
 
       - name: 💾 Guardar precios del planificador

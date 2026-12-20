@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Criterios del planificador. 'scans' = qué rutas/fechas revisa el bot (rota por todas, unas 24 consultas por hora). 'alert_below' = avisa por Telegram si un vuelo queda en ese precio o menos. 'group_trips' = viajes en grupo: arma la combinación ida+vuelta más barata para todos.",
+  "_ayuda": "Criterios del planificador. 'scans' = qué rutas/fechas revisa el bot (rota por todas). 'alert_below' = avisa por Telegram si un vuelo queda en ese precio o menos. 'group_trips' = viajes en grupo: arma la combinación ida+vuelta más barata para todos (ida y vuelta dentro de from/to). 'deal_below' = marca con 🔥 los vuelos en ese precio o menos.",
 
   "scans": [
     {
@@ -12,8 +12,8 @@
     {
       "label": "San Andrés (vuelos y conexiones)",
       "routes": ["BOG-ADZ", "BAQ-ADZ", "ADZ-BOG", "ADZ-BAQ", "BOG-BAQ", "BAQ-BOG"],
-      "from": "2027-03-01",
-      "to": "2027-06-30"
+      "from": "2027-02-01",
+      "to": "2027-03-31"
     }
   ],
 
@@ -22,12 +22,13 @@
       "label": "San Andrés en familia",
       "destination": "ADZ",
       "travelers": {"BOG": 1, "BAQ": 3},
-      "from": "2027-03-01",
-      "to": "2027-06-30",
+      "from": "2027-02-01",
+      "to": "2027-03-31",
       "min_days": 5,
       "max_days": 9,
       "target_per_flight": 100000,
       "max_per_flight": 120000,
+      "deal_below": 80000,
       "min_connection_minutes": 120
     }
   ]

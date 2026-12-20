@@ -27,6 +27,8 @@ STATE_FILE      = os.environ.get("TRIP_PRICES_FILE", "trip_prices.json")
 QUERIES_PER_RUN = int(os.environ.get("QUERIES_PER_RUN", "24"))
 WORKERS         = int(os.environ.get("WORKERS", "2"))
 SUMMARY_HOUR    = int(os.environ.get("SUMMARY_HOUR", "8"))
+PROGRESS_EVERY  = int(os.environ.get("PROGRESS_EVERY", "15"))  # avisa lo encontrado cada N consultas
+MAX_AGE_DAYS    = float(os.environ.get("MAX_AGE_DAYS", "3"))   # precios más viejos no se usan en planes
 
 DIAS  = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
@@ -115,7 +117,7 @@ def scrape(key):
         price, det = None, None
     return key, price, det or {}
 
-def run_scan(cfg, state):
+def run_scan(cfg, state, on_progress=None):
     prices = state["prices"]
     keys = wanted_keys(cfg)
     # limpiar fechas pasadas
@@ -136,20 +138,30 @@ def run_scan(cfg, state):
                 rec.update({
                     "price": price, "airline": airline, "overnight": overnight,
                     "dep": det.get("dep_time"), "arr": det.get("arr_time"),
+                    "latam": det.get("latam_price"),
                     "checked": now,
                 })
                 print(f"  ✓ {key}: {fmt_cop(price)} {airline or ''}")
             else:
                 print(f"  ✗ {key}: sin resultados (se conserva el precio anterior)")
+            if on_progress and i % PROGRESS_EVERY == 0 and i < len(batch):
+                on_progress(i, len(batch))
     return len(keys)
 
 # ============================================================
 # 2. combinaciones para viajes en grupo
 # ============================================================
 
+def fresh(rec):
+    """Precio consultado hace poco (los viejos ya no sirven: las tarifas suben)."""
+    if not rec or not rec.get("price") or not rec.get("checked"):
+        return False
+    age = datetime.now() - datetime.fromisoformat(rec["checked"])
+    return age <= timedelta(days=MAX_AGE_DAYS)
+
 def leg(prices, route, iso):
     p = prices.get(f"{route}|{iso}")
-    return p if p and p.get("price") else None
+    return p if fresh(p) else None
 
 def best_way(prices, origin, dest, iso, hubs, min_conn, cap=float("inf")):
     """Directo o con conexión por otra ciudad del grupo el mismo día.
@@ -180,7 +192,7 @@ def group_combos(gt, prices):
     for d1 in days:
         for n in range(gt["min_days"], gt["max_days"] + 1):
             d2 = d1 + timedelta(days=n)
-            if d2 > date.fromisoformat(gt["to"]) + timedelta(days=gt["max_days"]):
+            if d2 > date.fromisoformat(gt["to"]):  # ida y vuelta dentro del rango
                 continue
             total, parts, ok = 0, [], True
             for city, count in trav.items():
@@ -205,7 +217,7 @@ def cheap_legs(gt, prices, top=6):
     for city in gt["travelers"]:
         for route in (f"{city}-{dest}", f"{dest}-{city}"):
             found = sorted((v["price"], k.split("|")[1]) for k, v in prices.items()
-                           if k.startswith(route + "|") and v.get("price") and v["price"] <= cap
+                           if k.startswith(route + "|") and fresh(v) and v["price"] <= cap
                            and gt["from"] <= k.split("|")[1] <= gt["to"])
             txt = ", ".join(f"{fmt_date(d)} {fmt_cop(p)}" for p, d in sorted(found[:top], key=lambda x: x[1]))
             lines.append(f"   • {route.replace('-', '→')}: {txt or 'ninguno todavía'}"
@@ -242,7 +254,7 @@ def describe_combo(i, c, gt):
 # 3. avisos
 # ============================================================
 
-def flight_alerts(cfg, state):
+def flight_alerts(cfg, state, since=""):
     """Vuelos sueltos en precio objetivo; solo avisa si bajó respecto al último aviso."""
     prices, alerted = state["prices"], state["alerts"]
     rules = []  # (ruta, desde, hasta, límite, etiqueta)
@@ -250,24 +262,34 @@ def flight_alerts(cfg, state):
         if sc.get("alert_below"):
             for r in sc["routes"]:
                 rules.append((r, sc["from"], sc["to"], sc["alert_below"], sc["label"]))
+    deal = 0
     for gt in cfg.get("group_trips", []):
-        t, dest = gt.get("target_per_flight"), gt["destination"]
+        # vuelos del viaje en grupo: avisar todo lo que quede dentro del tope por vuelo
+        t, dest = gt.get("max_per_flight") or gt.get("target_per_flight"), gt["destination"]
+        deal = max(deal, gt.get("deal_below", 0))
         if t:
             for city in gt["travelers"]:
                 for r in (f"{city}-{dest}", f"{dest}-{city}"):
                     rules.append((r, gt["from"], gt["to"], t, gt["label"]))
     out = []
-    for key, rec in sorted(prices.items()):
+    for key, rec in sorted(prices.items(), key=lambda kv: (kv[1].get("price") or 9e9)):
         route, iso = key.split("|")
         match = [(lim, lab) for r, a, b, lim, lab in rules if r == route and a <= iso <= b]
-        if not match or not rec.get("price"):
+        if not match or not rec.get("price") or rec.get("checked", "") < since:
             continue
         limit, label = match[0]
         if rec["price"] <= limit and rec["price"] < alerted.get(key, float("inf")):
             alerted[key] = rec["price"]
             url = gf_url(route, iso).replace("_", "%5F")
-            out.append(f"🎯 {route} {fmt_date(iso)}: *{fmt_cop(rec['price'])}* "
-                       f"{rec.get('airline') or ''} {rec.get('dep') or ''} ({label})\n   {url}")
+            airline = rec.get("airline") or ""
+            icon = "🔥" if rec["price"] <= deal else "🎯"
+            if "latam" in airline.lower():
+                airline = f"*{airline}*"
+            lat = rec.get("latam")
+            extra = (f"\n   ✈️ LATAM ese día: *{fmt_cop(lat)}*"
+                     if lat and lat != rec["price"] and "latam" not in airline.lower() and lat <= limit else "")
+            out.append(f"{icon} {route.replace('-', '→')} {fmt_date(iso)}: *{fmt_cop(rec['price'])}* "
+                       f"{airline} {rec.get('dep') or ''}{extra}\n   {url}")
     return out
 
 def cheapest_lines(cfg, prices, top=3):
@@ -277,7 +299,7 @@ def cheapest_lines(cfg, prices, top=3):
             continue
         r = s["routes"][0]
         recs = sorted(((k.split("|")[1], v) for k, v in prices.items()
-                       if k.startswith(r + "|") and v.get("price")
+                       if k.startswith(r + "|") and fresh(v)
                        and s["from"] <= k.split("|")[1] <= s["to"]),
                       key=lambda x: x[1]["price"])[:top]
         if recs:
@@ -290,57 +312,108 @@ def cheapest_lines(cfg, prices, top=3):
 # main
 # ============================================================
 
+def send_long(text):
+    """Telegram corta en 4096 caracteres: partir por líneas."""
+    chunk = ""
+    for line in text.split("\n"):
+        if len(chunk) + len(line) + 1 > 3900:
+            print(f"Telegram: {'✅' if send_telegram(chunk) else '⚠️'}")
+            chunk = ""
+        chunk += line + "\n"
+    if chunk.strip():
+        print(f"Telegram: {'✅' if send_telegram(chunk) else '⚠️'}")
+
+def plan_variants(gt):
+    """(clave, gt, texto): con el tope por vuelo y sin tope."""
+    cap = gt.get("max_per_flight")
+    base = f"{gt['label']}|{gt['from']}>{gt['to']}"
+    out = [(f"{base}|{cap}", gt, f" (cada vuelo ≤ {fmt_cop(cap)})" if cap else "")]
+    if cap:
+        free = {k: v for k, v in gt.items() if k != "max_per_flight"}
+        out.append((f"{base}|sin-tope", free, " (sin tope por vuelo)"))
+    return out
+
+def best_plan_alerts(cfg, state):
+    """Avisa cuando aparece una combinación de grupo más barata que la mejor anterior."""
+    msgs = []
+    for gt in cfg.get("group_trips", []):
+        for key, g, txt in plan_variants(gt):
+            combos = group_combos(g, state["prices"])
+            if not combos:
+                continue
+            best, prev = combos[0], state["best"].get(key)
+            if prev is None or best["total"] < prev["total"]:
+                msgs.append(f"🏝️ *Nuevo mejor plan: {gt['label']}*{txt}"
+                            + (f" (antes {fmt_cop(prev['total'])})" if prev else "")
+                            + "\n" + describe_combo(1, best, g))
+                state["best"][key] = {"total": best["total"], "plan": f"{best['d1']}>{best['d2']}",
+                                      "at": datetime.now().isoformat(timespec="minutes")}
+    return msgs
+
+def config_signature(cfg):
+    return json.dumps({k: cfg.get(k) for k in ("scans", "group_trips")}, sort_keys=True)
+
 def main():
     cfg = load_json(TRIPS_FILE, {})
     state = load_json(STATE_FILE, {})
     for k in ("prices", "alerts", "best"):
         state.setdefault(k, {})
 
-    total_keys = run_scan(cfg, state)
-    prices = state["prices"]
-    covered = sum(1 for k in wanted_keys(cfg) if prices.get(k, {}).get("price"))
+    # si cambiaron los criterios, volver a avisar todo desde cero
+    sig = config_signature(cfg)
+    if state.get("cfg_sig") != sig:
+        print("🔄 Criterios nuevos: se reinician avisos y mejores planes.")
+        state["alerts"], state["best"], state["cfg_sig"] = {}, {}, sig
+        for rec in state["prices"].values():
+            rec.pop("last_attempt", None)  # revisar todas las fechas de nuevo
+            rec.pop("checked", None)       # y no usar precios viejos hasta re-consultarlos
+        send_telegram("🔄 *Planificador:* criterios nuevos, revisando de nuevo todas las fechas:\n"
+                      + "\n".join(f"• {g['label']}: {fmt_date(g['from'])} → {fmt_date(g['to'])}"
+                                   for g in cfg.get("group_trips", [])))
 
-    msgs = flight_alerts(cfg, state)
+    run_start = datetime.now().isoformat(timespec="minutes")
+
+    def progress(done, total):
+        # solo lo consultado en esta corrida (lo viejo va en el resumen)
+        msgs = flight_alerts(cfg, state, run_start) + best_plan_alerts(cfg, state)
+        if msgs:
+            send_long(f"🔔 *Planificador* ({done}/{total} consultas)\n\n" + "\n\n".join(msgs))
+        save_state(state)
+
+    total_keys = run_scan(cfg, state, progress)
+    prices = state["prices"]
+    covered = sum(1 for k in wanted_keys(cfg) if fresh(prices.get(k)))
+
+    msgs = flight_alerts(cfg, state, run_start) + best_plan_alerts(cfg, state)
 
     summary = []
     for gt in cfg.get("group_trips", []):
-        combos = group_combos(gt, prices)
-        cap = gt.get("max_per_flight")
-        best_key = f"{gt['label']}|{cap}"
-        cap_txt = f" (cada vuelo ≤ {fmt_cop(cap)})" if cap else ""
-        if combos:
-            best, prev = combos[0], state["best"].get(best_key)
-            if prev is None or best["total"] < prev["total"]:
-                msgs.append(f"🏝️ *Nuevo mejor plan: {gt['label']}*{cap_txt}"
-                            + (f" (antes {fmt_cop(prev['total'])})" if prev else "")
-                            + "\n" + describe_combo(1, best, gt))
-            state["best"][best_key] = {"total": best["total"], "plan": f"{best['d1']}>{best['d2']}",
-                                       "at": datetime.now().isoformat(timespec="minutes")}
-            summary.append(f"🏝️ *{gt['label']}* — mejores planes{cap_txt}:")
-            summary += [describe_combo(i + 1, c, gt) for i, c in enumerate(combos[:3])]
-        else:
-            summary.append(f"🏝️ *{gt['label']}*: aún no hay fechas donde los 4 vuelen{cap_txt}. "
-                           f"Sigo buscando.")
-        summary += cheap_legs(gt, prices)
+        for _, g, txt in plan_variants(gt):
+            combos = group_combos(g, prices)
+            if combos:
+                summary.append(f"🏝️ *{gt['label']}* — mejores planes{txt}:")
+                summary += [describe_combo(i + 1, c, g) for i, c in enumerate(combos[:3])]
+            else:
+                summary.append(f"🏝️ *{gt['label']}*: aún no hay fechas donde todos vuelen{txt}. "
+                               f"Sigo buscando.")
+            summary.append("")
+        summary += cheap_legs(gt, prices, top=10)
 
     now = datetime.now()
     send_summary = (now.hour >= SUMMARY_HOUR and state.get("last_summary") != str(now.date())) \
         or os.environ.get("FORCE_SUMMARY") == "1"
 
-    parts = []
+    sent = False
     if msgs:
-        parts.append("🔔 *Planificador de viajes*\n\n" + "\n\n".join(msgs))
+        send_long("🔔 *Planificador de viajes*\n\n" + "\n\n".join(msgs))
+        sent = True
     if send_summary:
         body = cheapest_lines(cfg, prices) + [""] + summary
         body.append(f"\n_Cobertura: {covered}/{total_keys} rutas-fechas con precio_")
-        parts.append("📋 *Resumen diario del planificador*\n\n" + "\n".join(body))
+        send_long("📋 *Resumen del planificador*\n\n" + "\n".join(body))
         state["last_summary"] = str(now.date())
-
-    for p in parts:
-        # Telegram corta en 4096 caracteres
-        ok = send_telegram(p[:4000])
-        print(f"Telegram: {'✅' if ok else '⚠️'}")
-    if not parts:
+        sent = True
+    if not sent:
         print("Sin novedades para avisar.")
 
     save_state(state)

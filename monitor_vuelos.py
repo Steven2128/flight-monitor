@@ -47,6 +47,7 @@ AIRLINES    = ["LATAM", "Avianca", "Wingo", "JetSMART", "Clic", "Satena", "Copa"
 
 # vuelo "razonable": nacional, sin escalas eternas
 MAX_FLIGHT_MINUTES = int(os.environ.get("MAX_FLIGHT_MINUTES", "480"))
+HEADLESS = os.environ.get("HEADLESS", "1") != "0"  # 0 = con ventana (en CI usar xvfb-run)
 
 def _b64(data):
     import base64
@@ -70,12 +71,12 @@ def gf_search_url(origin, destination, iso):
     leg = _pb_s(2, iso.encode()) + _pb_s(13, ap(origin)) + _pb_s(14, ap(destination))
     info = (_pb_v(1, 28) + _pb_v(2, 2) + _pb_s(3, leg) + _pb_v(8, 1) + _pb_v(9, 1)
             + _pb_v(14, 1) + _pb_s(16, _pb_v(1, 2**64 - 1)) + _pb_v(19, 2))
-    return f"https://www.google.com/travel/flights/search?tfs={_b64(info)}&hl=es-419&curr=COP"
+    return f"https://www.google.com/travel/flights/search?tfs={_b64(info)}&hl=es-419&gl=CO&curr=COP"
 
 def gf_query_url(origin, destination, iso):
     from urllib.parse import quote
     q = quote(f"Flights from {origin} to {destination} on {iso} oneway")
-    return f"https://www.google.com/travel/flights?q={q}&curr=COP&hl=es-419"
+    return f"https://www.google.com/travel/flights?q={q}&curr=COP&hl=es-419&gl=CO"
 
 def _to_cop(s):
     return float(s.replace(".", "").replace(",", ""))
@@ -156,16 +157,17 @@ def _load_results(page, origin, destination, dep_date):
 def _scrape_once(pw, origin, destination, dep_date, tag):
     """Carga Google Flights → pestaña 'Más económicos' → lee vuelo por vuelo."""
     browser = pw.chromium.launch(
-        headless=True, channel="chromium",  # headless nuevo: Google bloquea el viejo
+        headless=HEADLESS, channel="chromium",  # headless nuevo: Google bloquea el viejo
         args=["--no-sandbox", "--disable-dev-shm-usage",
               "--disable-blink-features=AutomationControlled"]
     )
+    # user-agent coherente con la versión real (si no, no cuadra con los client hints)
+    major = browser.version.split(".")[0]
     ctx = browser.new_context(
         user_agent=(
+            "Mozilla/5.0 (X11; Linux x86_64) " if sys.platform.startswith("linux") else
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/131.0.0.0 Safari/537.36"
-        ),
+        ) + f"AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{major}.0.0.0 Safari/537.36",
         locale="es-CO",
         timezone_id="America/Bogota",
         viewport={"width": 1366, "height": 900},

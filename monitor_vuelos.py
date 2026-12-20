@@ -80,7 +80,7 @@ def _scrape_once(pw, origin, destination, dep_date, tag):
     url = f"https://www.google.com/travel/flights?q={q}&curr=COP&hl=es-419"
 
     browser = pw.chromium.launch(
-        headless=True,
+        headless=True, channel="chromium",  # headless nuevo: Google bloquea el viejo
         args=["--no-sandbox", "--disable-dev-shm-usage",
               "--disable-blink-features=AutomationControlled"]
     )
@@ -211,7 +211,7 @@ def wingo_prices(origin, destination, dates, attempts=2):
     wanted = sorted(set(dates))
     found = {}
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True, args=[
+        browser = pw.chromium.launch(headless=True, channel="chromium", args=[
             "--no-sandbox", "--disable-dev-shm-usage",
             "--disable-blink-features=AutomationControlled"])
         ctx = browser.new_context(

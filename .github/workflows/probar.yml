@@ -11,10 +11,6 @@ jobs:
   test:
     timeout-minutes: 30
     runs-on: ubuntu-22.04
-    strategy:
-      fail-fast: false
-      matrix:
-        headless: ['1', '0']
     env:
       TZ: America/Bogota
     steps:
@@ -43,13 +39,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: x
           TELEGRAM_CHAT_ID: x
           CHECKS: ${{ inputs.checks }}
-          HEADLESS: ${{ matrix.headless }}
-        run: |
-          if [ "$HEADLESS" = "0" ]; then xvfb-run -a python probar_scraper.py; else python probar_scraper.py; fi
+          BROWSER_FALLBACK: '0'
+        run: python probar_scraper.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: probar-${{ github.run_number }}-h${{ matrix.headless }}
+          name: probar-${{ github.run_number }}
           path: "*.png"
           if-no-files-found: ignore
           retention-days: 2

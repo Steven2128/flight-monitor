@@ -211,23 +211,8 @@ def _scrape_once(pw, origin, destination, dep_date, tag):
                     seen.add(k)
                     rows.append(r)
 
-        ok = [r for r in rows if not r["overnight"]
-              and (r["minutes"] is None or r["minutes"] <= MAX_FLIGHT_MINUTES)]
         if rows:
-            best = min(ok or rows, key=lambda r: r["price"])
-            latam = [r["price"] for r in ok if (r["airline"] or "").upper() == "LATAM"]
-            price = best["price"]
-            details = {
-                "source":      "Google Flights",
-                "url":         page.url,
-                "dep_time":    best["dep_time"],
-                "arr_time":    best["arr_time"],
-                "airline":     ("+1 " if best["overnight"] else "") + (best["airline"] or ""),
-                "minutes":     best["minutes"],
-                "stops":       best["stops"],
-                "latam_price": min(latam) if latam else None,
-                "n_flights":   len(rows),
-            }
+            price, details = pick_best(rows, page.url)
         else:
             page.screenshot(path=f"debug_{origin}_{destination}_{dep_date}_{tag}.png")
 
@@ -241,8 +226,89 @@ def _scrape_once(pw, origin, destination, dep_date, tag):
     browser.close()
     return price, details
 
+# ------------------------------------------------------------
+# Vía HTTP directa: Google entrega los vuelos ya armados en el HTML
+# (cada fila trae un aria-label "Desde N pesos colombianos. Vuelo de ...").
+# Es mucho más rápido y Google no lo bloquea como al navegador automatizado.
+# ------------------------------------------------------------
+
+_LABEL_RE = re.compile(r'aria-label="(Desde \d+ pesos colombianos[^"]*)"')
+_T = r'(\d{1,2}:\d{2}\s?[ap]\.?\s?m\.?)'
+_ROW_RE = re.compile(
+    r'Desde (\d+) pesos colombianos.*?Vuelo (sin escalas )?de (.+?)(?: con (\d+) escalas?)?\.\s.*?'
+    r'Sale de .+? el \w+, (\w+ \d+) a las ' + _T + r' y llega a .+? el \w+, (\w+ \d+) a las ' + _T +
+    r'.*?Duración total: (?:(\d+) h)?\s*(?:(\d+) min)?', re.S)
+
+_http = requests.Session()
+_http.headers.update({
+    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"),
+    "Accept-Language": "es-CO,es;q=0.9",
+})
+
+def parse_results_html(text):
+    import html as _html
+    rows, seen = [], set()
+    for lab in _LABEL_RE.findall(text):
+        lab = _html.unescape(lab).replace("\u202f", " ").replace("\xa0", " ")
+        m = _ROW_RE.search(lab)
+        if not m:
+            continue
+        price, direct, airline, stops, d1, dep, d2, arr, h, mi = m.groups()
+        r = {"price": float(price), "airline": airline.strip(), "stops": 0 if direct else int(stops or 0),
+             "dep_time": dep, "arr_time": arr, "overnight": d1 != d2,
+             "minutes": int(h or 0) * 60 + int(mi or 0)}
+        k = (r["price"], r["airline"], dep, arr)
+        if k not in seen:
+            seen.add(k)
+            rows.append(r)
+    return rows
+
+def pick_best(rows, url):
+    """El más barato 'razonable' (sin llegar al día siguiente ni escalas eternas)."""
+    if not rows:
+        return None, None
+    ok = [r for r in rows if not r["overnight"]
+          and (r["minutes"] is None or r["minutes"] <= MAX_FLIGHT_MINUTES)]
+    best = min(ok or rows, key=lambda r: r["price"])
+    latam = [r["price"] for r in ok if (r["airline"] or "").upper() == "LATAM"]
+    return best["price"], {
+        "source":      "Google Flights",
+        "url":         url,
+        "dep_time":    best["dep_time"],
+        "arr_time":    best["arr_time"],
+        "airline":     ("+1 " if best["overnight"] else "") + (best["airline"] or ""),
+        "minutes":     best["minutes"],
+        "stops":       best["stops"],
+        "latam_price": min(latam) if latam else None,
+        "n_flights":   len(rows),
+    }
+
+def _scrape_http(origin, destination, dep_date, attempts=3):
+    import time
+    url = gf_search_url(origin, destination, dep_date)
+    for i in range(attempts):
+        try:
+            r = _http.get(url, timeout=40)
+            if r.status_code == 200:
+                rows = parse_results_html(r.text)
+                if rows:
+                    return pick_best(rows, url)
+            else:
+                print(f"    ⚠️  HTTP {r.status_code}")
+        except Exception as e:
+            print(f"    ⚠️  HTTP: {str(e)[:80]}")
+        time.sleep(3 * (i + 1))
+    return None, None
+
 def get_cheapest_price(origin, destination, dep_date, max_attempts=2):
-    """Reintenta si Google no devuelve resultados (error transitorio anti-bot)."""
+    """Primero por HTTP directo; si no sale nada, con el navegador."""
+    price, details = _scrape_http(origin, destination, dep_date)
+    if price:
+        return price, details
+    if os.environ.get("BROWSER_FALLBACK", "1") == "0":
+        return None, None
+    print("    ↻ HTTP sin resultados, probando con navegador...")
     with sync_playwright() as pw:
         for attempt in range(1, max_attempts + 1):
             price, details = _scrape_once(pw, origin, destination, dep_date, f"a{attempt}")
